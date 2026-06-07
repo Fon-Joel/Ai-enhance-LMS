@@ -1,0 +1,38 @@
+
+{{!
+    @template paygw_mtnafrica/mtn_placeholder
+
+    Classes required for JS:
+    * none
+
+    Data attributes required for JS:
+    * none
+
+    Context variables required for this template:
+    * none
+
+    Example context (json): {}
+}}
+<div id="mtn-image" class="bg-grey mb-4 w-100 text-center">
+    {{#pix}} img, paygw_mesombe{{/pix}}
+</div>
+<div class="mb-2 w-100 text-center">
+    <label for="mtn-phone-input">{{#str}} phone2, moodle {{/str}}</label>
+    <input type="tel" id="mtn-phone-input" name="phone" class="form-control text-center" placeholder="Enter your phone number(6xxxxxxxx)" required>
+    <div class="alert alert-danger alert-dismissible d-none text-danger p-2 my-1" id="number-error">
+        <p></p>
+        <button class="btn-close" data-bs-close="alert"></button>
+    </div>
+</div>
+<div class="bg-grey mb-2 w-100 text-center">{{#str}} country, moodle {{/str}}</div>
+<div id="mtn-country" class="mb-2 w-100 text-center"></div>
+<div class="bg-grey mb-2 w-100 text-center">{{#str}} privacy:metadata:database:payments:amount, payment {{/str}}</div>
+<div id="mtn-extra" class="bg-grey rounded mb-2 w-100 text-center"></div>
+<div class="mb-2 w-100 text-center font-italic">{{#str}} warning_phone, paygw_mesombe {{/str}}</div>
+<div class="text-center">
+    <form id="mtn-form" action="{{{config.wwwroot}}}/payment/gateway/mesombe/callback.php" method="post">
+        <input type="submit" value="{{#str}} proceed, moodle {{/str}}" id="mtn-pay" class="mtn-pay btn btn-primary" data-for="enablepay" disabled>
+        <input type="submit" value="{{#str}} cancel, moodle {{/str}}" id="mtn-cancel" class="mtn-pay btn btn-secondary" data-for="enablepay">
+    </form>
+</div>
+<div id="mtn-out" class="bg-grey rounded mb-2 w-100 text-center"></div>

@@ -1,0 +1,63 @@
+{{!
+    @template paygw_mesombe/mesombe_busy
+
+    Classes required for JS:
+    * none
+
+    Data attributes required for JS:
+    * none
+
+    Context variables required for this template:
+    * none
+
+    Example context (json):
+    {
+        "sesskey": "sesskey",
+        "phone": "666666666",
+        "country": "CM",
+        "component": "enrol_fee",
+        "paymentarea": "fee",
+        "transactionid": "999999999",
+        "itemid": "8",
+        "description": "description",
+        "reference": "reference"
+    }
+}}
+
+<div id="mesombe-image" class="bg-grey mb-4 w-100 text-center">
+    {{#pix}} img, paygw_mesombe {{/pix}}
+</div>
+
+<div class="mb-4 w-100 text-center font-italic">
+    {{#str}} mesombestart, paygw_mesombe {{/str}}
+</div>
+
+<div id="mesombe-spinner" class="text-center mb-4 w-100 row">
+    <span style="margin: auto;">{{#pix}} i/ajaxloader, core, Working {{/pix}}</span>
+</div>
+
+<div class="text-center">
+    <form id="mesombe-form" action="{{{config.wwwroot}}}/payment/gateway/mesombe/continue.php" method="post">
+        <input type="submit" value="{{#str}} proceed, moodle {{/str}}" id="mesombe-pay" class="mesombe-pay btn btn-primary" data-for="enablepay" disabled>
+        <input type="submit" value="{{#str}} cancel, moodle {{/str}}" id="mesombe-cancel" class="mesombe-pay btn btn-secondary" data-for="enablepay">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="phone" value="{{phone}}">
+        <input type="hidden" name="country" value="{{country}}">
+        <input type="hidden" name="component" value="{{component}}">
+        <input type="hidden" name="paymentarea" value="{{paymentarea}}">
+        <input type="hidden" name="itemid" value="{{itemid}}">
+        <input type="hidden" name="transactionid" value="{{transactionid}}">
+        <input type="hidden" name="description" value="{{description}}">
+        <input type="hidden" name="reference" value="{{reference}}">
+    </form>
+</div>
+
+<div id="mesombe-progress" class="mt-4 mb-4 w-100 row">
+    <div class="text-center w-100">
+        <p id="mesombe-progress_status" class="text-xs-center"></p>
+        <progress id="mesombe-progress_bar" class="progress progress-striped progress-animated w-75" style="margin: auto auto;" value="0" max="100"></progress>
+        <p id="mesombe-progress_estimate" class="text-xs-center"></p>
+    </div>
+</div>
+
+<div id="mesombe-out" class="bg-grey rounded mt-4 mb-4 w-100 text-center"></div>
